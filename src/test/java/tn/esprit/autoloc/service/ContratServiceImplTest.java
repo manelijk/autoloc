@@ -42,10 +42,10 @@ class ContratServiceImplTest {
     }
 
     @Test
-    void modifier_devraitAffecterIdEtSauvegarder() {
+    void modifier_devraitSauvegarder() {
         when(contratRepository.save(contrat)).thenReturn(contrat);
-        Contrat result = contratService.modifier(1L, contrat);
-        assertEquals(1L, result.getIdContrat());
+        Contrat result = contratService.modifier(contrat);
+        assertEquals(contrat, result);
         verify(contratRepository).save(contrat);
     }
 

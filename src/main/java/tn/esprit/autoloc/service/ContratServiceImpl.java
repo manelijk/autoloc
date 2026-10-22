@@ -21,8 +21,7 @@ public class ContratServiceImpl implements IContratService {
     }
 
     @Override
-    public Contrat modifier(Long id, Contrat objet) {
-        objet.setIdContrat(id);
+    public Contrat modifier( Contrat objet) {
         return contratRepository.save(objet);
     }
 

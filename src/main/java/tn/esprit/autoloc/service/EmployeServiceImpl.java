@@ -1,7 +1,12 @@
 package tn.esprit.autoloc.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEmployeRepository;
 
 import java.util.List;
@@ -10,9 +15,11 @@ import java.util.List;
 public class EmployeServiceImpl implements IEmployeService {
 
     private final IEmployeRepository employeRepository;
+    private final IAgenceRepository agenceRepository;
 
-    public EmployeServiceImpl(IEmployeRepository employeRepository) {
+    public EmployeServiceImpl(IEmployeRepository employeRepository, IAgenceRepository agenceRepository) {
         this.employeRepository = employeRepository;
+        this.agenceRepository = agenceRepository;
     }
 
     @Override
@@ -39,5 +46,28 @@ public class EmployeServiceImpl implements IEmployeService {
     @Override
     public void supprimer(Long id) {
         employeRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public Employe desaffecterEmploye(Long idEmploye) {
+        Employe employe = employeRepository.findById(idEmploye)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Employé introuvable avec l'id : " + idEmploye));
+        employe.setAgence(null);
+        return employeRepository.save(employe);
+    }
+
+    @Override
+    @Transactional
+    public Employe affecterEmploye(Long idEmploye, Long idAgence) {
+        Employe employe = employeRepository.findById(idEmploye)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Employé introuvable avec l'id : " + idEmploye));
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Agence introuvable avec l'id : " + idAgence));
+        employe.setAgence(agence);
+        return employeRepository.save(employe);
     }
 }

@@ -37,4 +37,47 @@ public class VehiculeController {
     public void supprimer(@PathVariable Long idVehicule) {
         vehiculeService.supprimer(idVehicule);
     }
+
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}/affecter")
+    public Vehicule affecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.affecterEquipement(idVehicule, idEquipement);
+    }
+
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}/desaffecter")
+    public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    // Scénario 1
+    @GetMapping("/recherche/marque")
+    public List<Vehicule> rechercherParMarque(
+            @RequestParam("marque") String marque) {
+        return vehiculeService.rechercherParMarque(marque);
+    }
+
+    // Scénario 5
+    @GetMapping("/recherche/contient")
+    public List<Vehicule> rechercherMarqueContient(
+            @RequestParam("texte") String texte) {
+        return vehiculeService.rechercherMarqueContient(texte);
+    }
+
+    // Scénario 8
+    @GetMapping("/recherche/tarif-superieur")
+    public List<Vehicule> rechercherTarifSuperieur100() {
+        return vehiculeService.rechercherTarifSuperieur100();
+    }
+
+    // Scénario 11
+    @GetMapping("/recherche/marque-disponible")
+    public List<Vehicule> rechercherMarqueDisponible(
+            @RequestParam("marque") String marque) {
+        return vehiculeService.rechercherMarqueDisponible(marque);
+    }
+
+    // Scénario 17
+    @GetMapping("/recherche/disponibles-tries")
+    public List<Vehicule> rechercherDisponiblesTries() {
+        return vehiculeService.rechercherDisponiblesTries();
+    }
 }

@@ -10,4 +10,6 @@ public interface IAgenceService {
     List<Agence> recupererTous();
     Agence recupererParId(Long id);
     void supprimer(Long id);
+
+    Agence ajouterAgenceEtAffecterVehicules(Agence agence);
 }
